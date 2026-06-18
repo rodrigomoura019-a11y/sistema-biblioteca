@@ -1,0 +1,397 @@
+/* Variáveis globais de cores (60%, 30%,10%) */
+:root {
+  /* Utilizando Hue Saturation Lightness*/
+  --bg-principal: hsl(58, 10%, 80%);    /* Fundo da tela (60%) */
+  --superficie: hsl(48, 12%, 90%);      /* Fundo dos cards/seções */
+  --primaria: hsl(150, 24%, 23%);       /* Menu lateral e cabeçalhos (30%) */
+  --destaque: hsl(36, 61%, 60%);        /* Botões de ação principais (10%) */
+  --texto: hsl(105, 5%, 17%);           /* Texto padrão */
+  --texto-claro: hsl(80, 13%, 90%);     /* Texto sobre cor primária */
+  --borda: hsl(48, 10%, 80%);           /* Linhas e separadores sutis */
+  --alerta: hsla(0, 75%, 44%, 0.877);   /* Botões destrutivos e textos de alerta*/
+}
+
+* {
+  scroll-behavior: smooth;  /* Rolar ao clicar em links */
+  margin: 0;                /* Zerar as margens */
+  padding: 0;               /* Zerar espaçamento */
+  box-sizing: border-box;   /* Definir limites da página */
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: var(--bg-principal);
+  color: var(--texto);
+  display: flex;        /* Flexbox = alinhamento horizontal, não mais empilhamento vertical */
+  min-height: 100vh;    /* 100% Viewpot Height para preencher toda a tela */
+}
+
+/* =========================================
+                Menu Lateral
+   ========================================= */
+header {
+  width: 200px;
+  background-color: var(--primaria);
+  color: var(--texto-claro);
+  position: fixed;
+  height: 100vh;
+  display: flex;
+  flex-direction: column; 
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1); /* Sombra lateral do menu */
+  z-index: 100; /* Hierarquia de camada, para impedir sobreposição com o Menu Lateral */
+}
+
+/* Nome da Biblioteca */
+header h1 {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 2rem; /* Medida de fonte visando acessibilidade*/
+  font-style: italic;
+  font-weight: normal;
+  color: var(--destaque);
+  padding: 30px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Linha de separação */
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* Seletor composto por ancestralidade */
+nav ul {
+  list-style: none;
+  margin-top: 15px;
+}
+
+nav ul li a { /* Apenas estilizar os links dentro dos elementos da lista dentro do nav */
+  display: block; /* Área clicável */
+  padding: 15px 25px;
+  color: var(--texto-claro);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease; /* Transição suave de estado */
+  border-left: 4px solid transparent; /* Sinalização de seleção */
+}
+
+nav ul li a:hover { /* Quando o mouse passar */
+  background-color: rgba(255, 255, 255, 0.05);
+  border-left-color: var(--destaque);
+}
+
+nav ul li a.ativo {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-left-color: var(--destaque);
+}
+
+/* =========================================
+            ÁREA PRINCIPAL (Conteúdo)
+   ========================================= */
+main {
+  margin-left: 200px; /* Empurra o conteúdo para não ficar debaixo do menu */
+  padding: 40px;
+  flex: 1; /* Adaptar o tamanho horizontal */
+  width: calc(100% - 200px); /* Define tamanho visível da tela */
+}
+
+/* Seção */
+section {
+  background-color: var(--superficie);
+  padding: 30px;
+  border-radius: 8px; 
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.03);
+  margin-bottom: 40px;
+  scroll-margin-top: 30px; /* Evita que o título cole no topo ao clicar no menu */
+}
+
+/* Título da Seção */
+h2 {
+  color: var(--primaria);
+  margin-bottom: 25px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--bg-principal);
+  font-size: 1.5rem;
+}
+
+/* =========================================
+            TABELAS (Acervo)
+   ========================================= */
+.tabela-container {
+  overflow-x: auto; /* Cria rolagem horizontal se a tabela ficar muito larga */
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid var(--borda);
+  max-width: 250px; 
+  white-space: nowrap; /* Impede a quebra de linha */
+  overflow: hidden; /* Esconde o texto que ultrapassar os 250px */
+  text-overflow: ellipsis; /* Adiciona os "..." no final do texto cortado */
+}
+
+/* Cabeçalho */
+th {
+  background-color: var(--bg-principal);
+  text-align: center;
+  color: var(--primaria);
+  font-weight: 600;
+}
+
+tbody tr:hover {
+    background-color: color-mix(in srgb, var(--superficie), white 40%);     /* Efeito visual ao passar o mouse na linha */
+}
+
+/* =========================================
+            AÇÕES DAS TABELAS
+   ========================================= */
+td form {
+  display: inline-block;
+  margin-left: 8px; /* Cria um espaço seguro entre o botão Editar e Excluir */
+}
+
+/* =========================================
+        STATUS BADGES (Acervo e Leitores)
+   ========================================= */
+.status-badge {
+  font-weight: bold;
+  padding: 4px 8px;      /* Cria um respiro ao redor da palavra */
+  border-radius: 4px;    /* Arredonda as pontas */
+  display: inline-block; 
+}
+
+/* Status: Disponível/Certo */
+.status-verde {
+  color: var(--primaria);
+  background-color: color-mix(in srgb, var(--primaria), transparent 90%); 
+}
+
+/* Status: Indisponivel/Alerta */
+.status-amarelo {
+  color: var(--destaque); 
+  background-color: color-mix(in srgb, var(--destaque), transparent 90%); 
+}
+
+/* Status: Problema/Bloqueio */
+.status-vermelho {
+  color: var(--alerta); 
+  background-color: color-mix(in srgb, var(--alerta), transparent 90%); 
+}
+
+/* =========================================
+                FORMULÁRIOS
+   ========================================= */
+fieldset {
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  padding: 20px;
+  margin-bottom: 25px;
+  background-color: var(--bg-principal);
+}
+
+/* Título dos Blocos de Formulários */
+legend {
+  color: var(--primaria);
+  font-weight: bold;
+  padding: 0 10px;
+  background-color: var(--superficie);
+  border-radius: 4px;
+  border: 1px solid var(--borda);
+}
+
+/* Separação dos Blocos de Formulários */
+.form-group {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: var(--texto);
+}
+
+input, /* Estilização dos dois blocos */
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 4px;
+  background-color: var(--superficie);
+  color: var(--texto);
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--destaque);
+  box-shadow: 0 0 0 3px hsla(36, 61%, 60%, 0.219);
+}
+
+/* =========================================
+            FERRAMENTAS DE BUSCA
+   ========================================= */
+.ferramentas-busca {
+  display: flex;
+  position: relative; /* Transforma a div em uma âncora para a lupa */
+  margin-bottom: 20px;
+}
+
+.icone-busca {
+  position: absolute;
+  left: 15px; /* Distância da borda esquerda */
+  top: 50%; /* Centraliza verticalmente */
+  transform: translateY(-50%);
+  font-size: 1.1rem;
+  pointer-events: none; /* Faz o clique do mouse "atravessar" a lupa e focar no input */
+}
+
+.ferramentas-busca input {
+  flex: 1; 
+  margin-bottom: 0;
+  border-radius: 25px; 
+  padding: 12px 20px 12px 45px; /* O 45px empurra o texto para a direita, abrindo espaço para a lupa */
+  font-size: 1.05rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* =========================================
+            JANELAS FLUTUANTES (MODAIS)
+   ========================================= */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6); /* Fundo escurecido semi-transparente */
+  backdrop-filter: blur(3px); /* Leve desfoque no fundo para foco total */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; /* Garante que ficará por cima de tudo */
+}
+
+.modal-content {
+  background-color: var(--superficie);
+  padding: 35px;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  animation: surgimentoModal 0.2s ease-out;
+}
+
+/* Modifica o comportamento do form-actions APENAS dentro dos modais */
+.modal-content .form-actions {
+  justify-content: flex-end; 
+  margin-top: 30px;
+  border-top: 1px solid var(--borda); /* Cria uma linha separando o formulário dos botões */
+  padding-top: 20px;
+}
+
+@keyframes surgimentoModal {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* =========================================
+            CAMPOS BLOQUEADOS (READONLY)
+   ========================================= */
+input[readonly] {
+  background-color: color-mix(in srgb, var(--borda), transparent 60%);
+  color: color-mix(in srgb, var(--texto), transparent 20%);
+  cursor: not-allowed;
+  border-style: dashed;
+}
+
+/* =========================================
+                BOTÕES E AÇÕES
+   ========================================= */
+.form-actions {
+  display: flex;
+  gap: 15px;            
+  flex-wrap: wrap;      /* Impede quebra de layout em telas pequenas */
+  margin-top: 10px;
+  width: 100%;          /* Garante espaço para o botão Reportar ir para o canto */
+}
+
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.1s;    /* Uso de backgroun-color para manter a legibilidade do texto */
+}
+
+button:active {
+  transform: scale(0.98); 
+}
+
+/* Ações Primárias Positivas */
+.btn-salvar,
+.btn-emprestar,
+.btn-buscar {
+  background-color: var(--primaria);
+  color: var(--texto-claro);
+}
+.btn-salvar:hover,
+.btn-emprestar:hover {
+  background-color: color-mix(in srgb, var(--primaria), white 15%);     /* 15% de branco para clarear no hover */
+}
+
+/* 2. Ações de Modificação */
+.btn-editar,
+.btn-renovar {
+  background-color: var(--destaque);
+  color: var(--texto-claro);
+}
+.btn-editar:hover,
+.btn-renovar:hover {
+  background-color: color-mix(in srgb, var(--destaque), white 15%);     
+}
+
+/* 3. Ações Finalização/Neutras */
+.btn-devolver {
+  background-color: var(--texto);
+  color: var(--texto-claro);
+}
+.btn-devolver:hover {
+  background-color: color-mix(in srgb, var(--texto), white 15%);
+}
+
+/* 4. Ações Destrutivas */
+.btn-reportar,
+.btn-excluir {
+  background-color: var(--alerta);
+  color: var(--texto-claro);
+}
+.btn-reportar {
+  margin-left: auto; /* Posicinar o botão Reportar no canto direito */
+}
+.btn-reportar:hover,
+.btn-excluir:hover {
+  background-color: color-mix(in srgb, var(--alerta), white 15%);
+}
+
+/* Classes Utilitárias */
+.hidden {
+  display: none !important;
+}
+
+#resultadoStatus {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 4px;
+  font-weight: bold;
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeeba;
+}
